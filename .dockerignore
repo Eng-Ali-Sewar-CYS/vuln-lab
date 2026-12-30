@@ -1,0 +1,5 @@
+.git
+target
+labdata
+**/__pycache__
+**/*.pyc

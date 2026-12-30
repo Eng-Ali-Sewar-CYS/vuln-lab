@@ -37,7 +37,10 @@ pub struct AppState {
 
 fn main() {
     let cli = Cli::parse();
-    prepare_labdata();
+    if let Err(e) = prepare_labdata() {
+        eprintln!("error: cannot initialize labdata: {e}");
+        std::process::exit(1);
+    }
 
     let state = Arc::new(AppState {
         db: Mutex::new(db::init()),
@@ -70,11 +73,11 @@ fn random_otp() -> String {
     format!("{:03}", (nanos.wrapping_mul(2654435761) >> 7) % 1000)
 }
 
-fn prepare_labdata() {
-    let _ = fs::create_dir_all("labdata/public");
-    let _ = fs::write(
+fn prepare_labdata() -> std::io::Result<()> {
+    fs::create_dir_all("labdata/public")?;
+    fs::write(
         "labdata/public/report.txt",
         "Quarterly report - nothing secret here.\n",
-    );
-    let _ = fs::write("labdata/flag.txt", format!("{}\n", flags::TRAVERSAL));
+    )?;
+    fs::write("labdata/flag.txt", format!("{}\n", flags::TRAVERSAL))
 }

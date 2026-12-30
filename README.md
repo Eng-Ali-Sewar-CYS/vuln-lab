@@ -1,7 +1,7 @@
 # vuln-lab
 
 [![CI](https://github.com/Eng-Ali-Sewar-CYS/vuln-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Eng-Ali-Sewar-CYS/vuln-lab/actions)
-![Rust](https://img.shields.io/badge/rust-1.75%2B-orange)
+![Rust](https://img.shields.io/badge/rust-stable-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Difficulty](https://img.shields.io/badge/difficulty-beginner%20→%20intermediate-yellow)
 
@@ -46,7 +46,7 @@ Or with Docker:
 
 ```bash
 docker build -t vuln-lab .
-docker run --rm -p 8080:8080 vuln-lab
+docker run --rm -p 127.0.0.1:8080:8080 vuln-lab
 ```
 
 ## Quick tour with curl
@@ -89,8 +89,12 @@ src/
 
 ## Tests
 
+Use the current stable Rust toolchain and Python 3 (the smoke tests use local fixtures only).
+
 ```bash
-cargo test
+cargo test --locked
+cargo build --locked --release
+python3 tests/smoke.py target/release/vuln-lab
 ```
 
 5 unit tests: URL decoding, HTML escaping, query parsing, database seeding, and a check that the SQLi payload really returns the admin row.

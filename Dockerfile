@@ -1,12 +1,12 @@
 # --- build stage ---
-FROM rust:1.83 AS build
+FROM rust:bookworm AS build
 WORKDIR /app
 COPY . .
-RUN cargo build --release
+RUN cargo build --locked --release
 
 # --- runtime stage ---
 FROM debian:bookworm-slim
-RUN useradd -m lab
+RUN useradd -m lab && install -d -o lab -g lab /app
 WORKDIR /app
 COPY --from=build /app/target/release/vuln-lab /usr/local/bin/vuln-lab
 USER lab
